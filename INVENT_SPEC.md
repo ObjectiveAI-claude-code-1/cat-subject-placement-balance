@@ -1,0 +1,7 @@
+Evaluate the subject placement and balance of the cat within the photograph. Examine where the cat sits within the boundaries of the frame and determine whether that placement creates a sense of visual balance and purposeful anchoring.
+
+The cat does not need to be centered or conform to any particular geometric rule — what matters is that its position feels chosen rather than accidental. A cat resting in the lower third of a tall frame can feel perfectly balanced if the space above it serves the composition. A cat pressed against the left edge can feel intentional if the space to the right tells part of the story. What matters is that the placement creates stability and focus.
+
+Score low when the cat is awkwardly cropped at the limbs, shoved into a margin as though the photographer barely noticed it, or lost without any spatial intention. Score high when the cat's position — wherever it may be in the frame — feels deliberate and balanced, occupying its space with quiet authority rather than floating aimlessly or being crammed into a corner.
+
+This is not about enforcing rigid compositional rules. It is about whether the cat's position within the frame feels like it was decided, not defaulted to — whether the placement itself communicates purpose.

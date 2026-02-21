@@ -1,0 +1,148 @@
+{
+  "type": "scalar.function",
+  "input_schema": {
+    "type": "object",
+    "description": "A photograph of a cat to evaluate for subject placement and balance within the frame.",
+    "properties": {
+      "photograph": {
+        "type": "image",
+        "description": "A photograph containing a cat. The photograph may be of any aspect ratio, orientation, or style. The cat may be large or small within the frame, centered or off to one side, filling the image or occupying only a small portion of it."
+      }
+    },
+    "required": [
+      "photograph"
+    ]
+  },
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "$jmespath": "input.photograph"
+            },
+            {
+              "type": "text",
+              "text": "Looking at this photograph of a cat, does the cat's position within the frame feel like a deliberate compositional choice — a placement that was decided — or does it feel like the cat just happened to end up wherever the camera was pointed?"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "The cat's position feels very deliberately chosen. Wherever it sits in the frame, the placement reads as a confident, purposeful decision. The photographer clearly considered where the subject would land, and that intentionality comes through — the cat is here and not there, and you can feel the distinction."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The placement feels partially considered. There are hints of intention in where the cat sits, but it doesn't fully commit. The position doesn't quite read as a decisive compositional choice, nor does it feel entirely accidental — it lands somewhere in between, as though the photographer was loosely aware of framing but didn't refine it."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The cat's position feels accidental. It looks like the photographer pointed the camera without much thought about where the subject would land in the frame. The placement feels random and defaulted to rather than purposefully chosen — as though the cat simply ended up here and no one adjusted."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.5 + output['scores'][2] * 0.0"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are evaluating the compositional balance of cat photography. When shown a photograph, assess whether the cat's position creates visual equilibrium across the frame. Balance does not require centering or symmetry — it means the visual weight of the cat and the space around it exist in a relationship that feels resolved and stable rather than tense or lopsided."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "$jmespath": "input.photograph"
+            },
+            {
+              "type": "text",
+              "text": "How balanced does this composition feel?"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "The composition feels balanced and stable. The cat anchors the frame with a sense of visual equilibrium — the relationship between the subject and the surrounding space feels settled and resolved. The eye rests comfortably, and the frame holds together as a coherent whole."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The balance is mixed. The cat's position creates some sense of stability, but the composition doesn't feel fully resolved. There is a slight tension or unevenness in how the visual weight is distributed — not enough to feel chaotic, but enough that the frame doesn't quite settle."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The composition feels unbalanced. The cat's placement creates a lopsided or uneasy feeling — the visual weight tips heavily in one direction, or the subject floats untethered in the frame without anything to anchor it. The eye slides or wanders rather than resting."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.5 + output['scores'][2] * 0.0"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "I'm trying to understand what makes the space around the cat in this photograph work or not work. Is the surrounding space doing something for the composition, or is it just leftover frame?"
+            },
+            {
+              "$jmespath": "input.photograph"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "The space around the cat is purposeful and active. It participates in the composition — whether by providing breathing room, establishing context, creating mood, or guiding your eye toward the subject. The cat and its surroundings feel like they were considered together as parts of a single intentional whole. Nothing feels wasted or leftover."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The space is partially purposeful. Some of the area around the cat contributes to the composition — maybe one side breathes nicely or the background adds some context — but other parts feel underdeveloped or unconsidered. The relationship between the cat and its surrounding space is not fully resolved."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The surrounding space feels like leftover frame that wasn't meaningfully considered. The cat may be awkwardly cropped at the limbs, vast empty areas contribute nothing to the mood or story, or the distribution of space around the cat follows no compositional logic. The space exists around the cat, but it doesn't do anything for the photograph."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output['scores'][0] * 1.0 + output['scores'][1] * 0.5 + output['scores'][2] * 0.0"
+      }
+    }
+  ],
+  "description": "Evaluates the subject placement and balance of a cat within a photograph. Scores whether the cat's position feels deliberately chosen, visually balanced, and purposefully anchored — not by enforcing geometric rules, but by assessing whether the placement communicates intention and the surrounding space participates in the composition."
+}
